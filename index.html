@@ -4,159 +4,294 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BDK Gaming Store</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101114;color:#fff;font-family:Tahoma,Arial,sans-serif}
-main{max-width:650px;margin:auto;padding:20px}
-header{text-align:center;padding:25px 0}
-.logo{display:inline-block;border:2px solid #eac76f;border-radius:15px;padding:15px;color:#eac76f;font-size:30px;font-weight:bold}
-h1,h2{color:#eac76f}
-h1{font-size:25px}
-h2{font-size:20px}
-.hero{text-align:center;background:linear-gradient(135deg,#242019,#17181c);padding:25px;border-radius:18px;border:1px solid #66552e}
-small{color:#aaa}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.pack{background:#1a1b20;border:1px solid #333;border-radius:14px;padding:20px 8px;color:white;cursor:pointer}
-.pack.active{border:2px solid #eac76f;background:#30291b}
-.uc{display:block;font-size:24px;font-weight:bold;color:#eac76f;margin-top:8px}
-.order{margin-top:25px;padding:20px;background:#1a1b20;border-radius:16px}
-input{width:100%;padding:15px;margin:12px 0;border:1px solid #555;border-radius:10px;background:#101114;color:white;font-size:16px}
-.submit{width:100%;padding:16px;border:0;border-radius:10px;background:#25D366;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
-#selected{color:#eac76f}
-footer{text-align:center;color:#aaa;padding:30px 0;line-height:2}
-a{color:#eac76f;text-decoration:none}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090909;
+  color: #fff;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 15px;
+  background: #111;
+  border-bottom: 2px solid #d4af37;
+}
+
+h1 {
+  color: #ffd700;
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+
+small {
+  color: #aaa;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 16px;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px 10px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 16px;
+}
+
+h2 {
+  color: #ffd700;
+  font-size: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  direction: ltr;
+}
+
+.package {
+  padding: 20px 8px;
+  background: #171717;
+  color: #ffd700;
+  border: 1px solid #444;
+  border-radius: 12px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.package.active {
+  background: #29230d;
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 10px #ffd70033;
+}
+
+.order {
+  background: #151515;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #444;
+  margin-top: 25px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  background: #090909;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 9px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #ffd700;
+}
+
+#selected {
+  color: #ffd700;
+}
+
+.submit {
+  width: 100%;
+  padding: 15px;
+  background: #25d366;
+  color: #071b0e;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+footer a {
+  color: #ffd700;
+  text-decoration: none;
+}
 </style>
 </head>
+
 <body>
-<main>
 
 <header>
-<div class="logo">BDK</div>
-<h1>BDK Gaming Store</h1>
-<small>فروشگاه آنلاین یوسی پابجی موبایل</small>
+  <h1>BDK Gaming Store</h1>
+  <small>فروشگاه آنلاین یوسی پابجی موبایل</small>
 </header>
 
+<main>
+
 <section class="hero">
-<div style="font-size:40px">🎮</div>
-<h2>PUBG MOBILE UC</h2>
-<p>خرید آسان یوسی پابجی با آیدی</p>
-<small>فروشگاه آنلاین بی‌دی‌کی</small>
+  <div style="font-size:40px">🎮</div>
+  <h2>PUBG MOBILE UC</h2>
+  <p>خرید آسان یوسی پابجی با آیدی</p>
+  <small>فروشگاه آنلاین بی‌دی‌کی</small>
 </section>
 
 <h2>🎁 انتخاب پکیج یوسی</h2>
+
 <div class="grid" id="packages"></div>
 
 <section class="order">
+
 <h2>ثبت سفارش</h2>
+
 <form id="orderForm">
 
-<label for="player">آیدی بازیکن (PUBG ID)</label>
+<label for="gameName">
+نام گیم (Game Name)
+</label>
 
-<input id="player" type="text"
+<input
+id="gameName"
+type="text"
+dir="auto"
+placeholder="نام گیم خود را وارد کنید"
+required>
+
+<label for="player">
+آیدی بازیکن (PUBG ID)
+</label>
+
+<input
+id="player"
+type="text"
 inputmode="numeric"
 placeholder="آیدی عددی پابجی خود را وارد کنید"
 required>
 
-<p>پکیج انتخاب‌شده:
+<p>
+پکیج انتخاب‌شده:
 <b id="selected" dir="ltr"></b>
 </p>
-
-<p>برای دریافت قیمت و تکمیل سفارش با ما در واتساپ تماس بگیرید.</p>
 
 <button class="submit" type="submit">
 سفارش از طریق واتساپ
 </button>
 
 </form>
-</section>
 
-<footer>
-<a href="https://wa.me/93794601292">
-واتساپ: <span dir="ltr">0794601292</span>
-</a>
-<br>
-© 2026 BDK Gaming Store
-</footer>
+</section>
 
 </main>
 
+<footer>
+  <a href="https://wa.me/93794601292">
+    ارتباط با ما در واتساپ
+  </a>
+  <p>BDK Gaming Store © 2026</p>
+</footer>
+
 <script>
+
 const packages = [
-60,
-120,
-180,
-325,
-385,
-505,
-660,
-720,
-840,
-985,
-1800,
-2125,
-2700,
-3120,
-3850,
-8100
+  60, 120, 180, 325,
+  385, 505, 660, 720,
+  840, 985, 1800, 2125,
+  2700, 3120, 3850, 8100
 ];
 
 let selected = 0;
-const grid = document.getElementById("packages");
 
-function render(){
-grid.innerHTML = "";
+function render() {
 
-packages.forEach((uc,i)=>{
-const button = document.createElement("button");
-button.type = "button";
-button.className = "pack" + (i===selected ? " active" : "");
-button.setAttribute("aria-pressed", i===selected);
+  const grid = document.getElementById("packages");
 
-button.innerHTML = `
-<div>🪙</div>
-<span class="uc" dir="ltr">${uc} UC</span>
-`;
+  grid.innerHTML = "";
 
-button.onclick = ()=>{
-selected = i;
-render();
-};
+  packages.forEach((uc, index) => {
 
-grid.appendChild(button);
-});
+    const button = document.createElement("button");
 
-document.getElementById("selected").textContent =
-packages[selected] + " UC";
+    button.type = "button";
+
+    button.className =
+      "package" + (index === selected ? " active" : "");
+
+    button.textContent = uc + " UC";
+
+    button.setAttribute(
+      "aria-pressed",
+      index === selected
+    );
+
+    button.onclick = function() {
+      selected = index;
+      render();
+    };
+
+    grid.appendChild(button);
+
+  });
+
+  document.getElementById("selected").textContent =
+    packages[selected] + " UC";
+
 }
 
 document.getElementById("orderForm")
-.addEventListener("submit",function(e){
+.addEventListener("submit", function(e) {
 
-e.preventDefault();
+  e.preventDefault();
 
-let id = document.getElementById("player").value.trim();
+  const gameName =
+    document.getElementById("gameName").value.trim();
 
-id = id.replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c))
-.replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));
+  let id =
+    document.getElementById("player").value.trim();
 
-if(!/^\d{5,20}$/.test(id)){
-alert("لطفاً آیدی عددی معتبر وارد کنید.");
-return;
-}
+  id = id
+    .replace(/[۰-۹]/g, c => "۰۱۲۳۴۵۶۷۸۹".indexOf(c))
+    .replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c));
 
-const message =
-"سلام، سفارش یوسی از BDK Gaming Store\n"+
-"پکیج: "+packages[selected]+" UC\n"+
-"PUBG ID: "+id+"\n"+
-"لطفاً قیمت پکیج را اعلام کنید.";
+  if (!gameName) {
+    alert("لطفاً نام گیم را وارد کنید.");
+    return;
+  }
 
-window.location.href =
-"https://wa.me/93794601292?text="+
-encodeURIComponent(message);
+  if (!/^\d{5,20}$/.test(id)) {
+    alert("لطفاً آیدی عددی معتبر وارد کنید.");
+    return;
+  }
+
+  const message =
+    "سلام، همین Order را اجرا کنید.\n"+
+    "نام گیم: "+gameName+"\n"+
+    "PUBG ID: "+id+"\n"+
+    "پکیج: "+packages[selected]+" UC";
+
+  window.location.href =
+    "https://wa.me/93794601292?text="+
+    encodeURIComponent(message);
 
 });
 
 render();
+
 </script>
+
 </body>
 </html>
